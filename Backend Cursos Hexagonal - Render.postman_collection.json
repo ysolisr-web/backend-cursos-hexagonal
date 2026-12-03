@@ -1,0 +1,190 @@
+{
+  "info": {
+    "_postman_id": "52c9c6b2-d00d-4920-bb3d-7c2879a1127e",
+    "name": "Backend Cursos Hexagonal - Render",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60703635",
+    "_collection_link": "https://go.postman.co/collection/60703635-52c9c6b2-d00d-4920-bb3d-7c2879a1127e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"admin.prueba1@correo.com\",\"password\":\"Password123!\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://backend-cursos-hexagonal.onrender.com/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "backend-cursos-hexagonal",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Usuarios",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0okq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://backend-cursos-hexagonal.onrender.com/api/usuarios",
+          "protocol": "https",
+          "host": [
+            "backend-cursos-hexagonal",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Crear Usuario",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0okq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"Usuario Prueba\",\r\n  \"email\": \"usuario.prueba1@correo.com\",\r\n  \"password\": \"Password123!\",\r\n  \"rol\": \"USER\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://backend-cursos-hexagonal.onrender.com/api/usuarios",
+          "protocol": "https",
+          "host": [
+            "backend-cursos-hexagonal",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Cursos",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0okq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://backend-cursos-hexagonal.onrender.com/api/cursos",
+          "protocol": "https",
+          "host": [
+            "backend-cursos-hexagonal",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "cursos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Crear Curso",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0okq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"Arquitectura Hexagonal con Node.js\",\r\n  \"precio\": 120,\r\n  \"horas\": 40,\r\n  \"nivel\": \"Intermedio\",\r\n  \"profesor\": \"Ana Martínez\",\r\n  \"institucion\": \"Academia Backend\",\r\n  \"fechaInscripcionInicio\": \"2026-12-05\",\r\n  \"fechaInscripcionFin\": \"2026-12-15\",\r\n  \"fechaInicio\": \"2026-12-20\",\r\n  \"fechaCierre\": \"2027-01-30\",\r\n  \"numAlumnos\": 30,\r\n  \"modalidad\": \"Virtual\",\r\n  \"descripcion\": \"Curso práctico de diseño de APIs con arquitectura hexagonal y MongoDB.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://backend-cursos-hexagonal.onrender.com/api/cursos",
+          "protocol": "https",
+          "host": [
+            "backend-cursos-hexagonal",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "cursos"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0okq",
+      "secret": true
+    }
+  ]
+}
