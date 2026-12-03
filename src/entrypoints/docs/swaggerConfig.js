@@ -7,6 +7,10 @@ const swaggerDocument = {
   },
   servers: [
     {
+      url: 'https://backend-cursos-hexagonal.onrender.com',
+      description: 'Servidor de produccion (Render)'
+    },
+    {
       url: 'http://localhost:3000',
       description: 'Servidor local'
     }
@@ -162,57 +166,4 @@ const swaggerDocument = {
         tags: ['Cursos'],
         summary: 'Listar todos los cursos',
         security: [{ bearerAuth: [] }],
-        responses: { 200: { description: 'Lista de cursos' } }
-      }
-    },
-    '/api/cursos/{id}': {
-      get: {
-        tags: ['Cursos'],
-        summary: 'Obtener curso por ID',
-        security: [{ bearerAuth: [] }],
-        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-        responses: { 200: { description: 'Curso encontrado' }, 404: { description: 'No encontrado' } }
-      },
-      put: {
-        tags: ['Cursos'],
-        summary: 'Actualizar curso',
-        security: [{ bearerAuth: [] }],
-        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-        requestBody: {
-          content: {
-            'application/json': {
-              schema: {
-                type: 'object',
-                properties: {
-                  nombre: { type: 'string' },
-                  precio: { type: 'number' },
-                  horas: { type: 'number' },
-                  nivel: { type: 'string', enum: ['Basico', 'Intermedio', 'Avanzado'] },
-                  profesor: { type: 'string' },
-                  institucion: { type: 'string' },
-                  fechaInscripcionInicio: { type: 'string', format: 'date' },
-                  fechaInscripcionFin: { type: 'string', format: 'date' },
-                  fechaInicio: { type: 'string', format: 'date' },
-                  fechaCierre: { type: 'string', format: 'date' },
-                  numAlumnos: { type: 'number' },
-                  modalidad: { type: 'string', enum: ['Presencial', 'Virtual', 'Hibrida'] },
-                  descripcion: { type: 'string' }
-                }
-              }
-            }
-          }
-        },
-        responses: { 200: { description: 'Curso actualizado' } }
-      },
-      delete: {
-        tags: ['Cursos'],
-        summary: 'Eliminar curso',
-        security: [{ bearerAuth: [] }],
-        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-        responses: { 200: { description: 'Curso eliminado' } }
-      }
-    }
-  }
-};
-
-module.exports = swaggerDocument;
+        responses: {
